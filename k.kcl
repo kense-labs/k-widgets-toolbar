@@ -1,6 +1,6 @@
 package {
     name = "widgets_toolbar"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1236 K 工具栏 (用户界面 / 通用控件)"

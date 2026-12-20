@@ -1,7 +1,7 @@
 namespace widgets_toolbar;
 
 import std;
-import .internal.core;
+import .internal.widgets_toolbar_core;
 
 struct ToolbarLayout {
     ok:         bool = false,
@@ -24,7 +24,7 @@ fn group_actions(action_count: i64, item_w: i64, overflow_btn_w: i64, avail_w: i
     if total_need <= avail_w {
         return ToolbarLayout { ok: true, rc: 0, visible: action_count, overflowed: 0 };
     }
-    let usable = core::clamp_zero(avail_w - overflow_btn_w);
+    let usable = widgets_toolbar_core::clamp_zero(avail_w - overflow_btn_w);
     let vis = usable / item_w;
     let clamped_vis = if vis < action_count { vis } else { action_count };
     return ToolbarLayout { ok: true, rc: 0, visible: clamped_vis, overflowed: action_count - clamped_vis };

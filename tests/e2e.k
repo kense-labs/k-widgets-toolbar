@@ -11,5 +11,8 @@ fn main() {
 
     let fit = widgets_toolbar::group_actions(4, 30, 24, 120);
     assert(fit.ok && fit.visible == 4 && fit.overflowed == 0);
+    assert(widgets_toolbar::toolbar_diagnostic(0) == "ok");
+    assert(widgets_toolbar::toolbar_diagnostic(1) == "invalid_toolbar_metrics");
+    assert(widgets_toolbar::toolbar_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }

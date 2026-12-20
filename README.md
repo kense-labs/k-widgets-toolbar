@@ -1,9 +1,35 @@
 # k-widgets-toolbar
 
-**规划中 · Planned** · K1236 · P3 · [MIT](LICENSE)
+K1236 · 工具栏 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的工具栏库，属于「用户界面 / 通用控件」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+工具栏动作分组与溢出折叠计算器，按可用宽度计算可见按钮数量并将超出项折叠至溢出菜单。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/widgets.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 架构与安装
 
-This is a proposed K library. No runtime or release is available yet.
+根门面 [`widgets_toolbar.k`](widgets_toolbar.k) 暴露公开类型与 API，核心实现隔离在 [`internal/`](internal/) 目录。
+
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import widgets_toolbar;`：
+
+```sh
+k add kense-labs/k-widgets-toolbar --version "^0.1.0"
+k lock
+k audit
+```
+
+## 本地验证与版本演进
+
+[实现](widgets_toolbar.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：动作总数、按钮宽度、可用宽度与溢出按钮保留宽共 48 组工具栏布局验证。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。

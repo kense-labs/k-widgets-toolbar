@@ -1,6 +1,6 @@
 # k-widgets-toolbar
 
-K1236 · 工具栏 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1236 · 工具栏 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 工具栏动作分组与溢出折叠计算器，按可用宽度计算可见按钮数量并将超出项折叠至溢出菜单。
 
@@ -11,7 +11,7 @@ K1236 · 工具栏 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import widgets_toolbar;`：
 
 ```sh
-k add kense-labs/k-widgets-toolbar --version "^0.1.0"
+k add kense-labs/k-widgets-toolbar --version "^0.1.1"
 k lock
 k audit
 ```
